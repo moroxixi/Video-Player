@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Clean Player</title>
+    <!-- Library CSS untuk Player yang bersih -->
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: white; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { width: 100%; max-width: 800px; }
+        .input-group { margin-bottom: 20px; width: 100%; display: flex; gap: 10px; }
+        input { flex: 1; padding: 10px; border-radius: 5px; border: none; }
+        button { padding: 10px 20px; cursor: pointer; background: #00b3ff; border: none; border-radius: 5px; color: white; font-weight: bold; }
+        .player-wrapper { background: #000; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Clean Video Streamer</h2>
+        <div class="input-group">
+            <input type="text" id="videoUrl" placeholder="Masukkan link video (mp4/m3u8)...">
+            <button onclick="loadVideo()">Putar</button>
+        </div>
+
+        <div class="player-wrapper">
+            <video id="player" playsinline controls></video>
+        </div>
+    </div>
+
+    <!-- Library JS -->
+    <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script>
+        const video = document.getElementById('player');
+        const player = new Plyr(video);
+
+        function loadVideo() {
+            const url = document.getElementById('videoUrl').value;
+            if (!url) return alert("Masukkan URL dulu!");
+
+            // Cek jika ini adalah format streaming (HLS/m3u8)
+            if (url.includes('.m3u8')) {
+                if (Hls.isSupported()) {
+                    const hls = new Hls();
+                    hls.loadSource(url);
+                    hls.attachMedia(video);
+                } else {
+                    video.src = url;
+                }
+            } else {
+                // Untuk file video biasa (mp4, webm)
+                video.src = url;
+            }
+            
+            player.play();
+        }
+    </script>
+</body>
+</html>
